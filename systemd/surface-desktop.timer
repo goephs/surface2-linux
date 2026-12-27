@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Start Surface desktop after a 15-second text console window
+After=getty@tty1.service ssh.service
+
+[Timer]
+OnActiveSec=15s
+AccuracySec=1s
+Unit=lightdm.service
+RemainAfterElapse=yes
+
+[Install]
+WantedBy=multi-user.target

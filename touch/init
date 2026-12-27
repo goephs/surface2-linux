@@ -1,0 +1,37 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
+set -euo pipefail
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+run=/run/surface-touch
+if [[ $1 == stop ]]; then
+ if [[ -f $run/pin && -d /sys/module/s2pin ]]; then rmmod s2pin; fi
+ if [[ -f $run/hid && -d /sys/module/hid_multitouch ]]; then rmmod hid_multitouch; fi
+ exit 0
+fi
+[[ $(uname -r) == 5.17.0-rc4-next-20220217-g21d89a4d51a7 ]]
+[[ $(tr -d '\0' </proc/device-tree/model) == 'Microsoft Surface 2' ]]
+grep -qw 'dtb=s2-panel-test.dtb' /proc/cmdline
+[[ $(od -An -tx1 /proc/device-tree/host1x@50000000/dsi@54300000/panel@0/reset-gpios | xargs) == '00 00 00 05 00 00 00 6c 00 00 00 01' ]]
+sha256sum -c checksums
+ready() {
+ [[ -d /sys/bus/mipi-dsi/drivers/panel-samsung-106hl02/54300000.dsi.0 ]] &&
+ [[ $(cat /sys/class/drm/card0-DSI-1/dpms) == On ]] &&
+ [[ $(cat /sys/class/tty/tty0/active) == tty7 ]] &&
+ compgen -G '/sys/bus/i2c/devices/1-004b/0018:03EB:843C.*' >/dev/null
+}
+for i in {1..35}; do ready && break; sleep 1; done
+ready || { echo "Desktop not ready, skipping pin"; exit 1; }
+if [[ ! -d /sys/module/hid_multitouch ]]; then
+ insmod ./hid-multitouch.ko
+ touch "$run/hid"
+fi
+sleep 4
+ready
+compgen -G '/sys/bus/hid/drivers/hid-multitouch/0018:03EB:843C.*' >/dev/null
+echo "Multitouch attached. Starting GPIO 108 cycle."
+insmod ./s2pin.ko
+touch "$run/pin"
+sleep 65
+rmmod s2pin
+rm -f "$run/pin"
+echo "GPIO helper removed. Multitouch active."

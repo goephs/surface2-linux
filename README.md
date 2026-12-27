@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
+# surface2-linux
+
+**Experimental preview 0.1.0** · [Code GPL-2.0-only](LICENSES/GPL-2.0-only.txt) · [Documentation CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+
+**Experimental field notes for the Microsoft Surface 2 (2013, NVIDIA Tegra 4 T114, ARMv7).** The original Surface RT and the Intel Surface Pro use different hardware.
+
+**Trying this with ChatGPT or another AI assistant?** [Start with the self-service guide and copyable prompt](SUPPORT.md). The technical work was AI-led. [@goephs](https://github.com/goephs) hosted the project and tested the hardware. No individual Linux support or automatic issue responses are provided.
+
+We kept Windows RT 8.1 on the internal storage and booted a Bookworm ARMhf desktop using a USB launcher. Linux runs from its own internal ext4 partition. On one confirmed cold boot, LightDM started at 29 seconds, touchscreen setup finished at 100 seconds, and tapping the menu worked.
+
+**The most useful finding was GPIO 108.** The controller answered commands but reported no finger input until a delayed transition on this line. Touch continued after the line returned low. The display driver also owns this pin. Read the [experiment and limitations](docs/touch.md) before considering a hardware test.
+
+## What worked on the test tablet
+
+| Area | Evidence | Remaining question |
+| --- | --- | --- |
+| Desktop | LXDE on X11, 1920 × 1080, software rendering | Intermittent dark starts need more trials |
+| Touch | Physical taps and swipes, interrupts after the helper unloaded | Shorter timing, battery operation, suspend and other units |
+| Wi-Fi | Matching rc4 modules, internet access and SSH | Occasional firmware command warnings |
+| Audio | Both speaker test tones heard | Microphone untested |
+| Power | AC, capacity and temperature readings | Power button sometimes needed a forced restart after shutdown |
+| USB | Firmware loaded Linux from USB | Linux saw only the root hub on the test setup |
+
+## Where to start
+
+Read [kernel and DTB prerequisites](docs/prerequisites.md) first. The tested boot files came from two different archives. Read the [experimental release notes](docs/publication.md), [credits](AUTHORS.md) and [licence scope](LICENSE).
+
+1. [Boot layout and recovery](docs/boot.md) explains the Windows-preserving layout, the RAM installation route and how to keep a rescue path.
+2. [Display and Palmas](docs/display.md) describes two independently reversible device-tree changes.
+3. [Touch investigation](docs/touch.md) gives the measurements and the limits of the GPIO workaround.
+4. [Build and startup](docs/setup.md) covers the exact kernel, service files, prerequisites and rollback.
+5. [Review checklist](REVIEW.md) lists open questions before release. [Sources](SOURCES.md) credits upstream work.
+
+Run `python3 tools/check.py` from a Git checkout to check the tracked files locally. No tablet is needed. No boot binaries, OS images, firmware, signing materials or disk-writing installer are distributed here.
+
+This is a one-device experiment. A second test report is especially valuable if it distinguishes a Windows restart from a cold boot and records the display state separately from SSH connectivity.

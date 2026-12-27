@@ -1,0 +1,16 @@
+surface2-linux licensing
+
+Original code is licensed under the GNU General Public License version 2
+only (SPDX GPL-2.0-only). This includes the kernel helper, Makefile, tools,
+scripts, desktop snippet, systemd units, workflow and original code examples
+in the documentation. See LICENSES/GPL-2.0-only.txt.
+
+Original documentation and diagrams are licensed under Creative Commons
+Attribution 4.0 International (SPDX CC-BY-4.0). See LICENSES/CC-BY-4.0.txt.
+Credit the project as described in AUTHORS.md, link to the source and licence,
+and indicate changes. The attribution example in AUTHORS.md is a suggestion.
+
+These grants cover rights held by the contributors. They do not relicense
+third-party materials, upstream code or the licence texts themselves.
+See SOURCES.md for upstream notices. No rights in third-party trademarks
+are granted. The project is independent and comes without warranty.

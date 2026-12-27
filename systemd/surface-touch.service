@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Surface 2 touchscreen initialization for rc4 panel test
+After=lightdm.service
+PartOf=lightdm.service
+ConditionKernelCommandLine=dtb=s2-panel-test.dtb
+ConditionPathExists=/sys/bus/i2c/devices/1-004b
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=surface-touch
+RuntimeDirectoryMode=0700
+WorkingDirectory=/usr/local/lib/surface-touch
+ExecStart=/usr/local/lib/surface-touch/init start
+ExecStopPost=/usr/local/lib/surface-touch/init stop
+TimeoutStartSec=125
+TimeoutStopSec=15
+
+[Install]
+WantedBy=lightdm.service
