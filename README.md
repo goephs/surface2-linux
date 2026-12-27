@@ -6,11 +6,17 @@
 
 **Experimental field notes for the Microsoft Surface 2 (2013, NVIDIA Tegra 4 T114, ARMv7).** The original Surface RT and the Intel Surface Pro use different hardware.
 
+**Before you start**, confirm that your Surface 2 can launch a compatible Linux kernel from USB. Our Surface 2 was fully updated as of 2024. Before attempting the Linux conversion, the owner restored an early, unupdated version of Windows RT 8.1. If yours has received Microsoft updates, [read the boot prerequisites](docs/boot.md#before-changing-windows) before resetting Windows or resizing partitions.
+
 **Trying this with ChatGPT or another AI assistant?** [Start with the self-service guide and copyable prompt](SUPPORT.md). The technical work was AI-led. [@goephs](https://github.com/goephs) hosted the project and tested the hardware. No individual Linux support or automatic issue responses are provided.
 
 We kept Windows RT 8.1 on the internal storage and booted a Bookworm ARMhf desktop using a USB launcher. Linux runs from its own internal ext4 partition. On one confirmed cold boot, LightDM started at 29 seconds, touchscreen setup finished at 100 seconds, and tapping the menu worked.
 
 **The most useful finding was GPIO 108.** The controller answered commands but reported no finger input until a delayed transition on this line. Touch continued after the line returned low. The display driver also owns this pin. Read the [experiment and limitations](docs/touch.md) before considering a hardware test.
+
+## Future research
+
+Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 and all installed updates intact? A first test would document the Windows build, installed updates and firmware version, then check whether a Linux kernel can start from USB before changing any partitions.
 
 ## What worked on the test tablet
 

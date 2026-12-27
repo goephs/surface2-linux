@@ -4,6 +4,16 @@
 
 ## Scope
 
+## Before changing Windows
+
+The owner reports that the Surface 2 was fully updated as of 2024, then restored Windows RT 8.1 to an early, unupdated state before the Linux conversion. We could not confirm which tutorial the owner used. Restoring Windows alone does not establish that the tablet can boot Linux.
+
+The community [Tegra Jailbreak USB guide](https://windows-rt-devices.gitbook.io/windows/tools/tegra-jailbreak-usb) covers the Surface 2. It reports that updates after October 2016 can block the Golden Keys method, even after a reset from the built-in recovery partition. It lists selective update removal as a possible alternative to a full recovery. We tested neither route as part of this project. We have no verified procedure that keeps all updates installed.
+
+If your tablet already boots a compatible Linux kernel from USB, skip Windows recovery. Otherwise, stop before repartitioning. A full recovery can erase personal files and an older Windows installation lacks security fixes. Back up your data and verify separate recovery media first.
+
+## Boot prerequisites
+
 Start with a Surface 2 already able to launch a compatible Linux kernel from USB. See the [Open Surface documentation](../SOURCES.md) for background. Secure boot preparation, Windows recovery creation and disk resizing are outside the example scripts. Have a verified recovery copy on separate storage, a working Windows boot and a known-good USB fallback before changing anything.
 
 ## Layout used on one 64 GB tablet
