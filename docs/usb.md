@@ -4,19 +4,28 @@
 
 **A wired mouse and a SanDisk Ultra worked together through an unpowered four-port Genesys Logic hub (05e3:0608).** The same drive plugged directly into the tablet did not appear in Linux. This was one Tegra 114 tablet running Bookworm ARMhf from internal storage.
 
+## Starting Linux with a USB 2.0 drive
+
+Our primary launcher is a SAMDATA USB 2.0 drive with an active MBR FAT32 partition. With the tablet off, connect it directly, hold Volume Down, press and release Power, then release Volume Down at the Surface logo. This setup needs the launcher for each Linux start. Without it the normal boot path goes to Windows RT.
+
+The SAMDATA test reached the graphical desktop on rc4 build 44. The running command line matched the launcher, and Linux mounted its root filesystem from internal eMMC. The firmware did not expose an independent record of the launcher path. Linux detected the drive about 1.5 seconds into startup and mounted its FAT32 partition. After startup, eject that volume before unplugging the drive to free the port.
+
+The SanDisk could start Linux even when Linux could not detect it directly afterwards. Firmware boot and Linux device detection are separate tests. After a disconnect during a later backup, all 427 launcher files still matched their SHA-256 checksums. We have not established long-term reliability or identified why the two drives behaved differently.
+
 ## What worked
 
 After boot we connected the empty hub, inserted the drive into port 2, then plugged the mouse into port 1. Linux attached both to the host at `7d008000`. Bus numbers can change between boots.
 
 | Connection | Observation |
 | --- | --- |
+| SAMDATA USB 2.0 directly connected | usb-storage at 480 Mbit/s on host 7d008000, no external hub |
 | Wired optical mouse directly connected | Pointer moved and Linux attached usbhid at 1.5 Mbit/s |
 | SanDisk Ultra directly connected | No detection at startup or after reinsertion |
 | Unpowered hub directly connected | Four ports, 480 Mbit/s link |
 | SanDisk Ultra (0781:5581) through hub | usb-storage at 480 Mbit/s, both FAT and ext4 partitions readable |
 | Mouse and drive together | Two 128 MiB direct reads completed. During the second read we counted 64 mouse motion events and the tester reported smooth pointer movement. |
 
-The link rate is not a storage benchmark. We did not test writes, USB 3.0, a USB root filesystem through the hub, or other hub models. The reason direct storage failed remains unknown. A working hub also rules out a general inability to negotiate high-speed USB on this setup.
+The link rate is not a storage benchmark. The hub test did not cover writes, USB 3.0, a USB root filesystem through the hub, or other hub models. A working hub also rules out a general inability to negotiate high-speed USB on this setup.
 
 ## What changed
 
