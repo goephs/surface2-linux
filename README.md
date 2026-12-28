@@ -31,6 +31,8 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 
 ## Where to start
 
+Use the [command-line generator](docs/boot.md#generate-a-launcher-command-line) for a local USB configuration. [Internal dual boot](docs/boot.md#internal-dual-boot-investigation) remains experimental and untested.
+
 Read [kernel and DTB prerequisites](docs/prerequisites.md) first. The tested boot files came from two different archives. Read the [experimental release notes](docs/publication.md), [credits](AUTHORS.md) and [licence scope](LICENSE).
 
 1. [Boot layout and recovery](docs/boot.md) explains the Windows-preserving layout, the RAM installation route and how to keep a rescue path.

@@ -49,3 +49,28 @@ These were diagnostic settings. The systemd timer separately starts LightDM. A k
 - If touch fails, disable the [touch service](setup.md#rollback). Selecting an earlier tree also skips the service.
 - For a dark screen, first check SSH. A running desktop can still have a dark physical panel. Disable the desktop timer for a console boot. Switching the display to a different controller interrupted remote access in one test.
 - If Linux becomes unreachable, shut down safely if possible. Restore the saved USB launcher settings on a separate computer. To try Windows, start without the USB launcher. No internal EFI changes are needed for this layout.
+
+## Generate a launcher command line
+
+Run [the generator](../tools/cmdline.py) from the repository root with Python 3. On the target, identify the internal Linux root with the read-only checks above. Use its GPT PARTUUID. A filesystem UUID looks similar and the generator cannot tell them apart.
+
+```sh
+python3 tools/cmdline.py --profile usb44 YOUR-LINUX-PARTUUID
+```
+
+Replace the final argument. The tool prints one line for review and leaves the disk alone. Save it locally as plain ASCII cmdline.txt on a **test copy** of your launcher. Keep the original USB drive available. Keep generated output private.
+
+| Profile | Required files and behavior |
+| --- | --- |
+| panel | Earlier panel experiment using s2-panel-test.dtb and the matching kernel |
+| usb44 | Experimental build 44 with s2-usb-pad1.dtb and early pad routing. See [USB results](usb.md). Stock rc4 lacks this option. |
+
+Neither profile supplies the kernel, device tree, firmware or Windows boot files. See [prerequisites](prerequisites.md). Verify the printed tree filename exists on your launcher and check the matching module directory on the installed system.
+
+## Internal dual boot investigation
+
+The tested tablet reports 32-bit EFI. Its internal EFI system partition had about 177 MiB available. Windows Boot Manager listed Windows RT 8.1 as its sole display entry. The USB boot store listed a Windows boot application at `\test.efi`, which contains a reference to `\boot.efi`. The USB and internal boot managers had different hashes. The [community boot sequence](https://open-rt.gitbook.io/open-surfacert/common/boot-sequence/uefi/uefi-boot-sequence) gives historical context.
+
+A small launcher could fit, but the full USB file set exceeded the available space. We have not verified that the internal manager accepts the USB application or that it resolves all files on internal storage. A successful USB boot alone cannot establish either point.
+
+The next experiment is a disposable USB copy with a Windows-default menu and the Linux launcher as a second choice. Verify both paths and menu input before considering internal changes. Preserve a separate working recovery USB and a private backup of the internal EFI partition. Keep the Windows boot files and firmware boot order unchanged during testing. Never replace an internal boot store with another tablet's copy.
