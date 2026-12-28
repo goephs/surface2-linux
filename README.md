@@ -12,6 +12,19 @@
 
 We kept Windows RT 8.1 on the internal storage and booted a Bookworm ARMhf desktop using a USB launcher. Linux runs from its own internal ext4 partition. On one confirmed cold boot, LightDM started at 29 seconds, touchscreen setup finished at 100 seconds, and tapping the menu worked.
 
+## Tested startup procedure
+
+Both systems are installed on internal storage. The USB drive can stay plugged in. These steps apply after setup, with a working USB launcher and the original Windows boot configuration restored.
+
+| From power off | What to do | Tested result |
+| --- | --- | --- |
+| Windows RT 8.1 | Press Power alone, even with the USB inserted. | Windows started directly without a menu. |
+| Debian Linux Bookworm | Connect the USB directly. Hold Volume Down, press and release Power, then release Volume Down at the Surface logo. Select **Debian Linux Bookworm** with the keyboard and press Enter. | The USB menu launched Linux and the graphical desktop appeared. |
+
+The tested USB menu defaults to Windows after 10 seconds. If you miss the selection, shut down Windows and repeat the Linux startup steps. For verification and recovery, see [the USB launcher notes](docs/usb.md#starting-linux-with-a-usb-20-drive).
+
+## Touchscreen finding
+
 **The most useful finding was GPIO 108.** The controller answered commands but reported no finger input until a delayed transition on this line. Touch continued after the line returned low. The display driver also owns this pin. Read the [experiment and limitations](docs/touch.md) before considering a hardware test.
 
 ## Future research
@@ -31,7 +44,7 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 
 ## Where to start
 
-Use the [command-line generator](docs/boot.md#generate-a-launcher-command-line) for a local USB configuration. **Use USB to start Linux.** Both systems started from the USB menu. The [internal menu](docs/boot.md#internal-dual-boot-investigation) started Windows but rejected the Debian launcher. [Direct microSD startup](docs/boot.md#microsd-slot) remains unverified.
+Use the [command-line generator](docs/boot.md#generate-a-launcher-command-line) for a local USB configuration. **Use USB to start Linux.** Both systems started from the USB menu. We removed the [experimental internal menu](docs/boot.md#internal-dual-boot-investigation) after it rejected the Debian launcher. [Direct microSD startup](docs/boot.md#microsd-slot) remains unverified.
 
 Read [kernel and DTB prerequisites](docs/prerequisites.md) first. The tested boot files came from two different archives. Read the [experimental release notes](docs/publication.md), [credits](AUTHORS.md) and [licence scope](LICENSE).
 

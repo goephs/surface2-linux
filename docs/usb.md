@@ -6,7 +6,17 @@
 
 ## Starting Linux with a USB 2.0 drive
 
-Our primary launcher is a SAMDATA USB 2.0 drive with an active MBR FAT32 partition. With the tablet off, connect it directly, hold Volume Down, press and release Power, then release Volume Down at the Surface logo. This setup needs the launcher for each Linux start. Without it the normal boot path goes to Windows RT.
+The final launcher is a SAMDATA USB 2.0 drive labelled SURFACE2 with an active MBR FAT32 partition. The label helps identify the drive. The [startup procedure](../README.md#tested-startup-procedure) was tested with the same drive connected for both boots. Pressing Power alone started Windows directly. Volume Down plus Power opened the USB menu, where selecting Debian started Linux.
+
+On the final Linux boot we checked the USB boot manager, menu store, launcher, kernel, device tree and command line against saved checksums. The running command line matched the USB copy. The X11 session was active and the display reset, delayed touchscreen initialization and UEFI power-off services all reported success. To check a similar installation, run these read-only commands after the desktop appears.
+
+```sh
+findmnt -no SOURCE,FSTYPE /
+lsblk -o NAME,TRAN,LABEL,FSTYPE,MOUNTPOINT
+systemctl is-active lightdm surface-display-reset surface-touch surface-uefi-poweroff
+```
+
+Look for an internal eMMC partition mounted as the ext4 root and a separate USB drive. The touch service may still be starting when the desktop appears. Check again after two minutes and try a tap on the glass.
 
 The SAMDATA test reached the graphical desktop on rc4 build 44. The running command line matched the launcher, and Linux mounted its root filesystem from internal eMMC. The firmware did not expose an independent record of the launcher path. Linux detected the drive about 1.5 seconds into startup and mounted its FAT32 partition. After startup, eject that volume before unplugging the drive to free the port.
 
