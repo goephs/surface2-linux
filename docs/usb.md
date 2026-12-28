@@ -38,4 +38,4 @@ lsusb -t
 lsblk -o NAME,TRAN,SIZE,FSTYPE,MOUNTPOINT
 ```
 
-Check for child devices below the root hub and verify the intended drive before any storage test. Unmount all partitions before removing a drive. Avoid live controller unbind/rebind on this setup. An earlier attempt hung the tablet. Starting after shutdown still sometimes required a forced restart.
+Check for child devices below the root hub and verify the intended drive before any storage test. Unmount all partitions before removing a drive. Avoid live controller unbind/rebind on this setup. An earlier attempt hung the tablet. Later tests used a [UEFI shutdown service](power-display.md) to address forced restarts.

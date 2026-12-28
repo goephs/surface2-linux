@@ -1,0 +1,33 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
+
+set -eu
+export LC_ALL=C
+grep -q 'REPLACE_BUILD_SIGNATURE.*#44 ' /proc/version || exit 0
+[[ $(tr -d '\0' </proc/device-tree/model) == 'Microsoft Surface 2' ]] || exit 0
+ready() {
+    [[ -r "$XAUTHORITY" && $(cat /sys/class/tty/tty0/active) == tty7 && ! -d /sys/module/s2pin ]] &&
+    timeout 2 xrandr --current 2>/dev/null | grep -Eq '^DSI-1 connected (primary )?1920x1080[+]'
+}
+until_time=$((SECONDS+35))
+until ready; do
+    if (( SECONDS >= until_time )); then echo "Desktop unavailable, skipped reset"; exit 0; fi
+    sleep 1
+done
+sleep 2
+ready || exit 0
+restore() {
+    timeout 4 xrandr --output DSI-1 --mode 1920x1080 --primary ||
+        timeout 4 xrandr --output DSI-1 --auto || return 1
+    timeout 2 xset s reset || true
+    timeout 2 xset dpms force on || true
+}
+trap 'restore || true' EXIT
+trap 'exit 1' TERM INT
+timeout 4 xrandr --output DSI-1 --off
+echo "DSI-1 disabled for 4 seconds"
+sleep 4
+restore
+ready
+trap - EXIT TERM INT
+echo "DSI-1 restored at 1920x1080"

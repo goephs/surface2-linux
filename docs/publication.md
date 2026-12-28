@@ -10,7 +10,7 @@ A Microsoft Surface 2 running Bookworm ARMhf reached the LXDE desktop and accept
 
 - The target is the 2013 ARMv7 Surface 2 with Tegra 4. Other Surface models have different hardware.
 - The GPIO helper shares a line with the Samsung display driver. It cannot guarantee safe coordination with display power changes. The observed sequence used AC power. The service does not enforce that condition.
-- Since this preview, [USB hub tests](usb.md) confirmed simultaneous mouse input and storage reads. Direct SanDisk detection, intermittent dark starts and power-on after shutdown remain unresolved. A second tablet and an independent clean kernel build have yet to be tested.
+- Since this preview, [USB hub tests](usb.md) confirmed simultaneous mouse input and storage reads. Direct SanDisk detection remains unresolved. Later [power and display tests](power-display.md) document two reversible workarounds. A second tablet and an independent clean kernel build have yet to be tested.
 - No operating system, firmware, prebuilt drivers, boot images or automated disk operations are included. Keep a recovery path before changing anything.
 
 For help comparing your tablet with the experiment, try the [AI-assisted troubleshooting guide](../SUPPORT.md). The host provides hardware observations and no individual Linux support.

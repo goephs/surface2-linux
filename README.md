@@ -22,11 +22,11 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 
 | Area | Evidence | Remaining question |
 | --- | --- | --- |
-| Desktop | LXDE on X11, 1920 × 1080, software rendering | Intermittent dark starts need more trials |
+| Desktop | LXDE on X11, 1920 × 1080, software rendering | [Automatic display reset](docs/power-display.md#automatic-display-reset) recovered the panel in testing. More cold boots needed. |
 | Touch | Physical taps and swipes, interrupts after the helper unloaded | Shorter timing, battery operation, suspend and other units |
 | Wi-Fi | Matching rc4 modules, internet access and SSH | Occasional firmware command warnings |
 | Audio | Both speaker test tones heard | Microphone untested |
-| Power | AC, capacity and temperature readings | Power button sometimes needed a forced restart after shutdown |
+| Power | AC, capacity and temperature readings | [UEFI shutdown](docs/power-display.md#uefi-power-off) followed by three normal starts on one tablet |
 | USB | [Experimental rc4 build](docs/usb.md) ran a wired mouse and SanDisk Ultra together through an unpowered hub | Direct mouse worked. Direct SanDisk detection and USB root boot remain unresolved. |
 
 ## Where to start

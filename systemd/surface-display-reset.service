@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Surface 2 rc4 USB display reset before touchscreen initialization
+After=lightdm.service
+Before=surface-touch.service
+PartOf=lightdm.service
+ConditionKernelCommandLine=dtb=s2-usb-pad1.dtb
+ConditionKernelCommandLine=s2_usb_pad1=legacy
+ConditionPathExists=/sys/class/drm/card0-DSI-1
+
+[Service]
+Type=oneshot
+User=surface-user
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/surface-user/.Xauthority
+ExecStart=/usr/local/lib/surface-display-reset
+TimeoutStartSec=80
+TimeoutStopSec=20
+RemainAfterExit=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=lightdm.service

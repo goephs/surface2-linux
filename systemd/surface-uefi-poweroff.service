@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Surface 2 build 44 UEFI power-off handler
+After=local-fs.target systemd-modules-load.service
+ConditionPathExists=/sys/firmware/efi
+ConditionKernelCommandLine=dtb=s2-usb-pad1.dtb
+ConditionKernelCommandLine=s2_usb_pad1=legacy
+ConditionKernelCommandLine=!s2_no_uefi_off
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/usr/local/lib/surface-uefi-poweroff
+ExecCondition=/usr/bin/grep -Fq "Linux version 5.17.0-rc4-next-20220217-g21d89a4d51a7 (REPLACE_BUILD_SIGNATURE)" /proc/version
+ExecCondition=/usr/bin/grep -Fq "#44 SMP PREEMPT" /proc/version
+ExecCondition=/usr/bin/grep -aq microsoft,surface-2 /proc/device-tree/compatible
+ExecStartPre=/usr/bin/sha256sum -c SHA256SUMS
+ExecStart=/usr/sbin/insmod /usr/local/lib/surface-uefi-poweroff/s2efioff.ko armed=1
+ExecStartPost=/usr/bin/grep -qx Y /sys/module/s2efioff/parameters/armed
+# Deliberately no ExecStop. The handler must survive systemd teardown.
+
+[Install]
+WantedBy=multi-user.target
