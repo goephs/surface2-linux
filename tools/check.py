@@ -16,7 +16,7 @@ def git(*args):
 expected = set("""
 .gitattributes .gitignore .github/workflows/check.yml README.md SOURCES.md REVIEW.md SUPPORT.md
 AUTHORS.md LICENSE LICENSES/GPL-2.0-only.txt LICENSES/CC-BY-4.0.txt desktop/45surface-render docs/boot.md docs/display.md
-docs/setup.md docs/touch.md systemd/surface-desktop.timer systemd/surface-touch.service
+docs/setup.md docs/touch.md docs/usb.md systemd/surface-desktop.timer systemd/surface-touch.service
 tools/check.py tools/inputs.py tools/trees.sh docs/publication.md docs/prerequisites.md touch/Makefile touch/init touch/s2pin.c
 """.split())
 paths = set(git("ls-files", "-z").decode().split("\0")) - {""}

@@ -25,7 +25,7 @@ Start with a Surface 2 already able to launch a compatible Linux kernel from USB
 | 20 GiB internal ext4 partition | Linux root |
 | USB EFI partition | Existing launcher, kernel, device tree and command line |
 
-A USB root stalled after firmware handed control to Linux. An unpowered hub and disabling USB autosuspend did not restore the drive. A small RAM shell could see internal storage. The working route was to stage a compressed ARMhf **partition image**, verify each chunk, reconstruct it into the reserved Linux partition and verify the result before growing ext4. The image was prepared with a matching root entry in fstab, no dependency on a USB firmware mount and no automatic USB expansion script. A partition image written to a whole disk would destroy the partition layout.
+A USB root stalled after firmware handed control to Linux. A [later USB experiment](usb.md) confirmed storage reads through a hub after booting from internal storage. An unpowered hub and disabling USB autosuspend did not restore the drive. A small RAM shell could see internal storage. The working route was to stage a compressed ARMhf **partition image**, verify each chunk, reconstruct it into the reserved Linux partition and verify the result before growing ext4. The image was prepared with a matching root entry in fstab, no dependency on a USB firmware mount and no automatic USB expansion script. A partition image written to a whole disk would destroy the partition layout.
 
 Do not infer partition numbers from this example. On the test system the following read-only checks identified the mounted root and its partition identifier.
 

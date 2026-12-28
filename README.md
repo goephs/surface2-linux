@@ -27,7 +27,7 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 | Wi-Fi | Matching rc4 modules, internet access and SSH | Occasional firmware command warnings |
 | Audio | Both speaker test tones heard | Microphone untested |
 | Power | AC, capacity and temperature readings | Power button sometimes needed a forced restart after shutdown |
-| USB | Firmware loaded Linux from USB | Linux saw only the root hub on the test setup |
+| USB | [Experimental rc4 build](docs/usb.md) ran a wired mouse and SanDisk Ultra together through an unpowered hub | Direct mouse worked. Direct SanDisk detection and USB root boot remain unresolved. |
 
 ## Where to start
 
