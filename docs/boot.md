@@ -2,8 +2,6 @@
 
 # Boot layout and recovery
 
-## Scope
-
 ## Before changing Windows
 
 The owner reports that the Surface 2 was fully updated as of 2024, then restored Windows RT 8.1 to an early, unupdated state before the Linux conversion. We could not confirm which tutorial the owner used. Restoring Windows alone does not establish that the tablet can boot Linux.
@@ -69,8 +67,24 @@ Neither profile supplies the kernel, device tree, firmware or Windows boot files
 
 ## Internal dual boot investigation
 
-The tested tablet reports 32-bit EFI. Its internal EFI system partition had about 177 MiB available. Windows Boot Manager listed Windows RT 8.1 as its sole display entry. The USB boot store listed a Windows boot application at `\test.efi`, which contains a reference to `\boot.efi`. The USB and internal boot managers had different hashes. The [community boot sequence](https://open-rt.gitbook.io/open-surfacert/common/boot-sequence/uefi/uefi-boot-sequence) gives historical context.
+**Keep a tested USB launcher.** On this Surface 2, Linux runs from internal eMMC but still requires USB for startup. The Windows default is preserved. These results apply to one tablet with 32-bit EFI.
 
-A small launcher could fit, but the full USB file set exceeded the available space. We have not verified that the internal manager accepts the USB application or that it resolves all files on internal storage. A successful USB boot alone cannot establish either point.
+| Boot path | Windows RT 8.1 | Debian Bookworm |
+| --- | --- | --- |
+| USB menu with Microsoft boot manager 6.3.9600.18233 | Started | Reached desktop |
+| USB menu with the original 6.3.9600.16415 manager | Started | Reached desktop |
+| Internal menu with the original manager | Started after timeout | One-time selection failed with `0xc0000428` |
 
-The next experiment is a disposable USB copy with a Windows-default menu and the Linux launcher as a second choice. Verify both paths and menu input before considering internal changes. Preserve a separate working recovery USB and a private backup of the internal EFI partition. Keep the Windows boot files and firmware boot order unchanged during testing. Never replace an internal boot store with another tablet's copy.
+The original Microsoft executables stayed in place. The internal EFI partition had about 177 MiB free and the five launcher files took about 8 MiB. The USB and internal menus listed Windows first with a ten-second timeout. Arrow keys and Tab did not change the internal selection, even after a restart. The attached keyboard works in Linux. The cause of the pre-boot input issue remains unknown.
+
+A one-time Debian selection isolated a second problem. Windows Boot Manager reported that it could not verify the signature on `\test.efi` before Linux started. The USB and internal copies were byte-identical. The launcher had a BootApp signature whose chain was untrusted on the inspection PC. The boot stores differed in trust settings. The precise policy decision on the tablet remains unconfirmed. Windows subsequently started and the one-time entry cleared.
+
+Bookworm offers [32-bit ARM GRUB](https://packages.debian.org/bookworm/armhf/grub-efi-arm), but [Debian's signed shim](https://packages.debian.org/bookworm/shim-signed) has no armhf package. We have not verified a trusted replacement compatible with this internal boot path.
+
+Keep a private backup of the original EFI partition and a working USB launcher. Avoid copying a boot store from another tablet. It contains device-specific partition references. See [USB startup](usb.md#starting-linux-with-a-usb-20-drive) for the tested path.
+
+## microSD slot
+
+Linux registered the removable card controller as mmc1 on this build. No card was detected during inspection. The saved firmware list showed hard drive, USB and network entries, with no separate SD option. That observation cannot rule out firmware detection with a card inserted.
+
+A [community Surface 2 setup](https://github.com/vbartusevicius/surface-rt2-linux) uses USB for startup and microSD for the root filesystem. To establish direct microSD boot, a future test must demonstrate firmware loading a distinct launcher from the slot with USB disconnected. Keep the known working USB available for recovery.

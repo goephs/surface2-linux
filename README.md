@@ -31,7 +31,7 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 
 ## Where to start
 
-Use the [command-line generator](docs/boot.md#generate-a-launcher-command-line) for a local USB configuration. [Internal dual boot](docs/boot.md#internal-dual-boot-investigation) remains experimental and untested.
+Use the [command-line generator](docs/boot.md#generate-a-launcher-command-line) for a local USB configuration. **Use USB to start Linux.** Both systems started from the USB menu. The [internal menu](docs/boot.md#internal-dual-boot-investigation) started Windows but rejected the Debian launcher. [Direct microSD startup](docs/boot.md#microsd-slot) remains unverified.
 
 Read [kernel and DTB prerequisites](docs/prerequisites.md) first. The tested boot files came from two different archives. Read the [experimental release notes](docs/publication.md), [credits](AUTHORS.md) and [licence scope](LICENSE).
 
