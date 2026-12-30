@@ -23,6 +23,10 @@ Both systems are installed on internal storage. The USB drive can stay plugged i
 
 The tested USB menu defaults to Windows after 10 seconds. If you miss the selection, shut down Windows and repeat the Linux startup steps. For verification and recovery, see [the USB launcher notes](docs/usb.md#starting-linux-with-a-usb-20-drive).
 
+## Maintaining Bookworm
+
+See [package updates and the Raspberry Pi firmware mount](docs/upgrades.md) for the tested terminal repair, desktop updater checks and rollback. The mount keeps Raspberry Pi package output on Linux storage, separate from both boot paths.
+
 ## Touchscreen finding
 
 **The most useful finding was GPIO 108.** The controller answered commands but reported no finger input until a delayed transition on this line. Touch continued after the line returned low. The display driver also owns this pin. Read the [experiment and limitations](docs/touch.md) before considering a hardware test.
@@ -37,6 +41,7 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 | --- | --- | --- |
 | Desktop | LXDE on X11, 1920 × 1080, software rendering | [Automatic display reset](docs/power-display.md#automatic-display-reset) recovered the panel in testing. More cold boots needed. |
 | Touch | Physical taps and swipes, interrupts after the helper unloaded | Shorter timing, battery operation, suspend and other units |
+| Bluetooth | BlueZ enabled but no controller registered on build 44. Marvell UART support was disabled in this build. | Internal Bluetooth remains unverified. |
 | Wi-Fi | Matching rc4 modules, internet access and SSH | Occasional firmware command warnings |
 | Audio | Both speaker test tones heard | Microphone untested |
 | Power | AC, capacity and temperature readings | [UEFI shutdown](docs/power-display.md#uefi-power-off) followed by three normal starts on one tablet |

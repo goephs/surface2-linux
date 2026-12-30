@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Surface 2 local storage for Raspberry Pi package firmware
+ConditionPathIsDirectory=/var/lib/surface2-raspi-firmware
+
+[Mount]
+What=/var/lib/surface2-raspi-firmware
+Where=/boot/firmware
+Type=none
+Options=bind,nofail
+
+[Install]
+WantedBy=multi-user.target

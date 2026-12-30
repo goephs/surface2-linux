@@ -41,3 +41,4 @@
 *.key
 *.nmconnection
 __pycache__/
+!/systemd/boot-firmware.mount
