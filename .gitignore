@@ -46,3 +46,5 @@
 *.nmconnection
 __pycache__/
 !/systemd/boot-firmware.mount
+!/apt/
+!/apt/90-surface2-rc4.pref

@@ -2,7 +2,7 @@
 
 # Internal Bluetooth and Wi-Fi on Surface 2
 
-On one Surface 2 running Bookworm ARMhf and experimental rc4 build 44, the internal controller powered on and Wi-Fi connected automatically after a full shutdown. Discovery found nearby devices. The Dell Bluetooth mouse paired and gave smooth movement and clicks. An Apple Magic Mouse 2 paired but moved unevenly with generic HID. We compiled the matching kernel's dedicated driver separately. It has not been loaded or tested. Bluetooth audio and suspend remain untested.
+On one Surface 2 running Bookworm ARMhf and experimental rc4 build 44, the internal controller powered on and Wi-Fi connected automatically after a full shutdown. Discovery found nearby devices. The Dell Bluetooth mouse paired and gave smooth movement and clicks. An Apple Magic Mouse 2 paired with generic HID. Horizontal movement was usable but uneven, and vertical tracking was poor. We compiled the matching kernel's dedicated driver separately. It has not been loaded or tested. Bluetooth audio and suspend remain untested.
 
 ## What changed
 

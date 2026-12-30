@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Tested Bookworm snapshot. Compare every version before enabling.
+Package: firmware-libertas:any
+Pin: version 1:20230210-5+rpt1
+Pin-Priority: 990
+
+Package: firmware-misc-nonfree:any
+Pin: version 1:20230210-5+rpt1
+Pin-Priority: 990
+
+Package: libcamera-apps:armhf
+Pin: version 1.2.1-1+bookworm+1
+Pin-Priority: 990
+
+Package: libcamera-ipa:armhf
+Pin: version 0.1.0+pi5~0-1
+Pin-Priority: 990
+
+Package: libcamera-tools:armhf
+Pin: version 0.1.0+pi5~0-1
+Pin-Priority: 990
+
+Package: libcamera0.1:armhf
+Pin: version 0.1.0+pi5~0-1
+Pin-Priority: 990
+
+Package: libegl-mesa0:armhf
+Pin: version 23.2.1-0+rpt2
+Pin-Priority: 990
+
+Package: libgbm1:armhf
+Pin: version 23.2.1-0+rpt2
+Pin-Priority: 990
+
+Package: libglapi-mesa:armhf
+Pin: version 23.2.1-0+rpt2
+Pin-Priority: 990
+
+Package: libglx-mesa0:armhf
+Pin: version 23.2.1-0+rpt2
+Pin-Priority: 990
+
+Package: libpipewire-0.3-0:armhf
+Pin: version 0.3.65-3+rpt2
+Pin-Priority: 990
+
+Package: libpipewire-0.3-modules:armhf
+Pin: version 0.3.65-3+rpt2
+Pin-Priority: 990
+
+Package: libspa-0.2-bluetooth:armhf
+Pin: version 0.3.65-3+rpt2
+Pin-Priority: 990
+
+Package: libspa-0.2-modules:armhf
+Pin: version 0.3.65-3+rpt2
+Pin-Priority: 990
+
+Package: linux-headers-rpi-v6:armhf
+Pin: version 1:6.1.54-1+rpt2
+Pin-Priority: 990
+
+Package: linux-headers-rpi-v7:armhf
+Pin: version 1:6.1.54-1+rpt2
+Pin-Priority: 990
+
+Package: linux-headers-rpi-v7l:armhf
+Pin: version 1:6.1.54-1+rpt2
+Pin-Priority: 990
+
+Package: linux-image-rpi-v6:armhf
+Pin: version 1:6.1.54-1+rpt2
+Pin-Priority: 990
+
+Package: linux-image-rpi-v7:armhf
+Pin: version 1:6.1.54-1+rpt2
+Pin-Priority: 990
+
+Package: linux-image-rpi-v7l:armhf
+Pin: version 1:6.1.54-1+rpt2
+Pin-Priority: 990
+
+Package: linux-image-rpi-v8:arm64
+Pin: version 1:6.1.54-1+rpt2
+Pin-Priority: 990
+
+Package: lxplug-netman:armhf
+Pin: version 0.9
+Pin-Priority: 990
+
+Package: lxplug-updater:armhf
+Pin: version 0.17
+Pin-Priority: 990
+
+Package: pipewire:armhf
+Pin: version 0.3.65-3+rpt2
+Pin-Priority: 990
+
+Package: pipewire-bin:armhf
+Pin: version 0.3.65-3+rpt2
+Pin-Priority: 990
+
+Package: pipewire-libcamera:armhf
+Pin: version 0.3.65-3+rpt2
+Pin-Priority: 990
+
+Package: pipewire-pulse:armhf
+Pin: version 0.3.65-3+rpt2
+Pin-Priority: 990
+
+Package: pprompt:any
+Pin: version 0.21
+Pin-Priority: 990
+
+Package: python3-libcamera:armhf
+Pin: version 0.1.0+pi5~0-1
+Pin-Priority: 990
+
+Package: python3-picamera2:any
+Pin: version 0.3.12+pi5-1
+Pin-Priority: 990
+
+Package: raspberrypi-ui-mods:armhf
+Pin: version 1.20231009
+Pin-Priority: 990
+
+Package: raspi-config:any
+Pin: version 20231009
+Pin-Priority: 990
+
+Package: raspi-utils:armhf
+Pin: version 20230922+1-1~rc1
+Pin-Priority: 990
+
+Package: rc-gui:armhf
+Pin: version 1.71
+Pin-Priority: 990
+
+Package: rpi-chromium-mods:armhf
+Pin: version 20230925
+Pin-Priority: 990
+
+Package: rpi-eeprom:any
+Pin: version 19-1
+Pin-Priority: 990
+
+Package: wf-panel-pi:armhf
+Pin: version 0.46
+Pin-Priority: 990

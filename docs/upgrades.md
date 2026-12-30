@@ -52,7 +52,7 @@ Allow several minutes for the Raspberry Pi initramfs images to finish. All seven
 Use one interface at a time. Check the mount before updating and keep a verified copy of the USB launcher available.
 
 - **Terminal** — Run `sudo apt-get update`, then `apt-get -s upgrade` to preview changes. Review the plan before running `sudo apt-get upgrade`. Packages held back may need separate review.
-- **Desktop** — Open the LXPanel update icon, choose **Show Updates** and review the list before **Install Updates**. The plugin uses PackageKit with the APT backend. Cache refresh and update discovery succeeded after reboot. Installation through the button has not been tested. The package selection can differ from the terminal preview.
+- **Desktop** — Open the LXPanel update icon, choose **Show Updates** and review the list before **Install Updates**. The plugin uses PackageKit with the APT backend. We verified installation after applying the [package rules](#protecting-the-working-configuration) and [repairing the installer dialog](#repairing-the-taskbar-dialog). The package selection can differ from the terminal preview.
 
 After either route, run the audit and dependency checks above. If either reports errors, investigate before rebooting. After a clean upgrade, use the [USB startup procedure](../README.md#tested-startup-procedure). Check the mount again, run `uname -r` and follow the [hardware checks](usb.md#starting-linux-with-a-usb-20-drive).
 
@@ -63,6 +63,76 @@ Our post-upgrade boot retained build 44. The desktop, touch, keyboard, touchpad,
 The [Bluetooth configuration](bluetooth.md) checks the original Wi-Fi firmware and module hashes before loading the experimental stack. On our installation, `firmware-libertas` owns `/lib/firmware/mrvl/sd8797_uapsta.bin`. PackageKit listed that package even when `apt-get -s upgrade` proposed no changes. A separate `apt-get -s dist-upgrade` simulation proposed removals and Raspberry Pi kernel packages. That simulation does not predict the exact desktop transaction.
 
 Review the proposed changes before installing. Preserve both launchers, the original firmware, matching drivers and audio settings. If a file changes, verify the new stock radio and recovery path before accepting a new checksum. Keep a local way to recover if SSH drops.
+
+## Protecting the working configuration
+
+The [37 APT rules](../apt/90-surface2-rc4.pref) reflect one Bookworm ARMhf installation on rc4 build 44. Each gives the tested version priority 990. The ARM64 Pi v8 image was installed alongside ARMhf packages on this machine. The Pi package versions do not identify the running Surface kernel.
+
+Protecting just firmware, kernel packages, networking and audio still allowed four desktop package removals in a full-upgrade simulation. The published set also covers pending camera, graphics, desktop and updater changes. These preferences can delay security fixes. Review them regularly and test newer versions with a recovery launcher available. They cannot block every new dependency, removal or explicit version request.
+
+From the repository root, compare the sample with your installed versions. This Bash check stops on a missing or different version. Adapt a local copy for a different installation instead of forcing old versions.
+
+```bash
+(
+  set -eu
+  policy=apt/90-surface2-rc4.pref
+  count=0
+  while read -r pkg ver; do
+    pkg=${pkg%:any}
+    actual=$(dpkg-query -W -f='${Status} ${Version}' "$pkg")
+    [ "$actual" = "install ok installed $ver" ] || {
+      echo "Review $pkg ($actual), expected $ver"
+      exit 1
+    }
+    count=$((count+1))
+  done < <(awk '/^Package:/ {p=$2} /^Pin: version/ {print p,$3}' "$policy")
+  [ "$count" -eq 37 ]
+  apt-get -s -o Dir::Etc::preferences="$PWD/$policy" dist-upgrade
+)
+```
+
+The simulation substitutes the main preferences file and retains the preferences directory. Check existing local policy first. Only proceed after reviewing the entire plan. For a matching installation with no existing file at this destination, run the following separately.
+
+```sh
+sudo cp -n apt/90-surface2-rc4.pref /etc/apt/preferences.d/90-surface2-rc4.pref
+cmp apt/90-surface2-rc4.pref /etc/apt/preferences.d/90-surface2-rc4.pref
+apt-cache policy firmware-libertas libspa-0.2-bluetooth linux-image-rpi-v8:arm64
+apt-get -s dist-upgrade
+```
+
+Check that installed and candidate versions agree. Reopen **Show Updates**. Stop if the desktop list contains unexpected packages. To undo only this policy, move the file you added out of the preferences directory with `sudo mv -n /etc/apt/preferences.d/90-surface2-rc4.pref /root/90-surface2-rc4.pref.disabled`. Verify the move and preview changes again. This does not uninstall applications.
+
+## Repairing the taskbar dialog
+
+On LXPanel with `lxplug-updater` 0.17, **Install Updates** closed the list twice without starting an installation. The LXDE session log at `~/.cache/lxsession/LXDE-pi/run.log` reported a GTK error opening `/usr/share/lxpanel/ui/lxpanel-modal.ui`. The installed `wf-panel-pi` package supplied the same dialog in a different directory.
+
+Only use this workaround for that missing file. Confirm the source belongs to the expected package with `dpkg-query -S /usr/share/wf-panel-pi/ui/lxpanel-modal.ui`. We verified that GTK 3 could load the window, message, progress bar and both buttons.
+
+```sh
+src=/usr/share/wf-panel-pi/ui/lxpanel-modal.ui
+dst=/usr/share/lxpanel/ui/lxpanel-modal.ui
+test -r "$src" && sudo ln -sT "$src" "$dst"
+```
+
+The command leaves an existing destination alone. Reopen **Show Updates**, review the list, click **Install Updates** once and authenticate locally. Monitor with `journalctl -fu packagekit` and `tail -f /var/log/dpkg.log`. A successful simulation alone does not prove installation. Verify package versions and run `dpkg --audit` and `sudo apt-get check`.
+
+To undo the workaround, remove only the matching symbolic link while the installer is closed.
+
+```sh
+dst=/usr/share/lxpanel/ui/lxpanel-modal.ui
+[ "$(readlink "$dst")" = /usr/share/wf-panel-pi/ui/lxpanel-modal.ui ] && sudo unlink "$dst"
+```
+
+## Verified application updates
+
+| Route | Installed versions | Package changes |
+| --- | --- | --- |
+| Terminal, targeted install with removals blocked and recommendations omitted | Firefox 142.0.1, Chromium 156.0.8078.159, VLC 3.0.24 | 13 upgrades, nine new dependencies, zero removals |
+| LXPanel via PackageKit after pinning | PiClone 0.32, Raspberry Pi Imager 2.0.11, Scratch 3 3.30.9 | Three upgrades, eight new dependencies, zero removals |
+
+After the terminal update, an unrestricted full-upgrade simulation proposed 38 upgrades, 101 new packages and five removals. With the 37 rules active, PackageKit's preview matched the actual desktop transaction. The installer spent over a minute unpacking Scratch 3. The transaction completed successfully in about 158 seconds.
+
+All 37 protected versions still matched. Package checks passed, the running rc4 kernel and USB boot files were unchanged, Wi-Fi remained connected and Bluetooth stayed powered. Speaker volume remained at 51% and the microphone stayed muted. These checks were made in the running session. Application use and a post-update cold boot are separate tests.
 
 ## Undo the mount
 
