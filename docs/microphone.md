@@ -66,3 +66,9 @@ Expect Digital (1) and 116,116. To adjust for a different environment, edit the 
 ## Rollback
 
 Close recording apps and run `sudo systemctl disable --now surface-dmic.service`. Check that the module has unloaded and the original input mode and gain have returned. On the test device these were Analog and 96,96. To re-enable, run `sudo systemctl enable --now surface-dmic.service`.
+
+## Speaker volume and microphone mute after shutdown
+
+With the Bluetooth launcher active, the taskbar speaker slider initially stayed at zero. With playback stopped, running `wpctl set-volume @DEFAULT_AUDIO_SINK@ 25%` in the desktop session restored slider control on this tablet. Check the selected output first with `wpctl status`.
+
+After adjusting the slider and shutting down fully, both speaker channels returned at 51% and unmuted. The microphone remained muted and the digital microphone service was active. These were the previous settings, not required defaults. No extra startup volume script was needed. Check each independently with `wpctl get-volume @DEFAULT_AUDIO_SINK@` and `wpctl get-volume @DEFAULT_AUDIO_SOURCE@`. The mute check did not record audio.

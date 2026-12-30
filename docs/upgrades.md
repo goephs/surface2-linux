@@ -58,6 +58,12 @@ After either route, run the audit and dependency checks above. If either reports
 
 Our post-upgrade boot retained build 44. The desktop, touch, keyboard, touchpad, speakers, Wi-Fi and USB worked. The power-off module reported armed. All 422 USB launcher files matched the pre-upgrade checksums.
 
+## Before updating a Bluetooth-enabled system
+
+The [Bluetooth configuration](bluetooth.md) checks the original Wi-Fi firmware and module hashes before loading the experimental stack. On our installation, `firmware-libertas` owns `/lib/firmware/mrvl/sd8797_uapsta.bin`. PackageKit listed that package even when `apt-get -s upgrade` proposed no changes. A separate `apt-get -s dist-upgrade` simulation proposed removals and Raspberry Pi kernel packages. That simulation does not predict the exact desktop transaction.
+
+Review the proposed changes before installing. Preserve both launchers, the original firmware, matching drivers and audio settings. If a file changes, verify the new stock radio and recovery path before accepting a new checksum. Keep a local way to recover if SSH drops.
+
 ## Undo the mount
 
 When no package operation is running, use `sudo systemctl disable --now boot-firmware.mount`. The package files remain in the source directory. Future firmware or initramfs updates may fail again while the mount is disabled.
