@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Surface 2 internal digital microphone for rc4 build 44
+ConditionKernelVersion=5.17.0-rc4-next-20220217-g21d89a4d51a7
+ConditionPathExists=/sys/bus/i2c/devices/2-001a
+After=alsa-restore.service alsa-state.service systemd-modules-load.service
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RuntimeDirectory=surface-dmic
+RuntimeDirectoryMode=0700
+RemainAfterExit=yes
+ExecStart=/usr/local/lib/surface-dmic/control start
+ExecStop=/usr/local/lib/surface-dmic/control stop
+
+[Install]
+WantedBy=multi-user.target

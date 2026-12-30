@@ -12,4 +12,4 @@ jobs:
           persist-credentials: false
       - run: python3 tools/check.py
       - run: bash -n touch/init && bash -n tools/trees.sh
-      - run: sh -n desktop/45surface-render
+      - run: sh -n desktop/45surface-render && sh -n audio/control

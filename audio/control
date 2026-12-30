@@ -1,0 +1,44 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+cd /usr/local/lib/surface-dmic
+state=/run/surface-dmic
+readctl(){ amixer -c N2 cget "name=$1" | sed -n 's/^  : values=//p'; }
+write(){ amixer -q -c N2 cset "name=$1" "$2"; }
+restore(){
+  result=0
+  write 'Input Mode' "$(cat "$state/mode")" || result=1
+  write 'Digital Capture Volume' "$(cat "$state/gain")" || result=1
+  if test -e "$state/owned" && test -d /sys/module/surface_dmic; then
+    rmmod surface_dmic || result=1
+  fi
+  return "$result"
+}
+case "$1" in
+start)
+  test "$(uname -r)" = 5.17.0-rc4-next-20220217-g21d89a4d51a7
+  test ! -d /sys/module/surface_dmic
+  sha256sum -c SHA256SUMS
+  for i in $(seq 1 25); do
+    test -e /sys/class/sound/card0/id && test "$(cat /sys/class/sound/card0/id)" = N2 && break
+    sleep 1
+  done
+  readctl 'Input Mode' >"$state/mode"
+  readctl 'Digital Capture Volume' >"$state/gain"
+  grep -Eq '^[01]$' "$state/mode"
+  grep -Eq '^[0-9]+,[0-9]+$' "$state/gain"
+  g=$(cat gain)
+  test "$g" -ge 96 && test "$g" -le 127 || exit 1
+  insmod ./surface-dmic.ko
+  touch "$state/owned"
+  trap restore EXIT
+  write 'Input Mode' Digital
+  write 'Digital Capture Volume' "$g,$g"
+  test "$(readctl 'Input Mode')" = 1
+  test "$(readctl 'Digital Capture Volume')" = "$g,$g"
+  trap - EXIT
+  ;;
+stop) restore ;;
+*) exit 2 ;;
+esac

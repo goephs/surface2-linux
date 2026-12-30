@@ -18,6 +18,7 @@ expected = set("""
 AUTHORS.md LICENSE LICENSES/GPL-2.0-only.txt LICENSES/CC-BY-4.0.txt desktop/45surface-render docs/boot.md docs/display.md
 desktop/surface-display-reset power/Makefile power/s2efioff.c docs/power-display.md
 systemd/surface-display-reset.service systemd/surface-uefi-poweroff.service
+audio/Makefile audio/control audio/surface-dmic.c docs/microphone.md systemd/surface-dmic.service
 docs/setup.md docs/upgrades.md systemd/boot-firmware.mount docs/touch.md docs/usb.md systemd/surface-desktop.timer systemd/surface-touch.service
 tools/check.py tools/cmdline.py tools/inputs.py tools/trees.sh docs/publication.md docs/prerequisites.md touch/Makefile touch/init touch/s2pin.c
 """.split())
@@ -60,7 +61,7 @@ for path in sorted(paths):
             if dest.relative_to(ROOT).as_posix() not in paths:
                 sys.exit(f"Broken link in {path}: {url}")
     mode = git("ls-files", "-s", "--", path).split()[0]
-    want = b"100755" if path in {"tools/trees.sh", "touch/init", "desktop/surface-display-reset"} else b"100644"
+    want = b"100755" if path in {"audio/control", "tools/trees.sh", "touch/init", "desktop/surface-display-reset"} else b"100644"
     if mode != want:
         sys.exit(f"Unexpected file mode in {path}")
 print(f"Checked {len(paths)} indexed files. Manual privacy review still required.")

@@ -8,6 +8,8 @@
 
 **Upstream contributors.** Thanks to the Open Surface RT community, Linux kernel contributors and Raspberry Pi OS project. Jonas Schwöbel authored the [pinned kernel commit](https://github.com/Open-Surface-RT/grate-linux/commit/21d89a4d51a7a7ff4000502d31417ae323c2c61c). See [upstream notices](SOURCES.md). No upstream endorsement is implied.
 
+**Microphone driver.** UniSphere Systems supplied the WM8962 driver. This project added startup integration, gain calibration and hardware testing. See [source attribution](SOURCES.md).
+
 ## Reusing the documentation
 
 Suggested attribution, with a link to the version used:

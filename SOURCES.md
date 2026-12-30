@@ -2,6 +2,8 @@
 
 # Sources and attribution
 
+- [UniSphere Systems, Linux on Microsoft Surface 2](https://unisphere.systems/en/articles/linux-on-surface-2) supplied [surface-dmic.c](audio/surface-dmic.c), unchanged from modules/dmic in kit 1.0.0. Its source header specifies [GPL-2.0-only](LICENSES/GPL-2.0-only.txt). The startup helper and systemd service are local additions.
+
 - [Open Surface Wiki hardware roadmap](https://open-rt.gitbook.io/open-surface-wiki/introduction/roadmap) gives the community hardware support context. The results here describe a specific tablet.
 - [Open Surface RT kernel guide](https://open-rt.gitbook.io/open-surfacert/surface-rt/linux/kernel) introduces the community kernel work. Use the correct board target.
 - [Open-Surface-RT/grate-linux at the tested revision](https://github.com/Open-Surface-RT/grate-linux/tree/21d89a4d51a7a7ff4000502d31417ae323c2c61c) is the source reference for the panel, GPIO, Palmas, I²C and HID drivers. The checkout's DTS differs from the actual host-mode tree in this experiment.

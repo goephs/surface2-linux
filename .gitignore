@@ -13,6 +13,10 @@
 !/LICENSES/CC-BY-4.0.txt
 !/desktop/45surface-render
 !/desktop/surface-display-reset
+!/audio/
+!/audio/Makefile
+!/audio/control
+!/audio/surface-dmic.c
 !/power/
 !/power/Makefile
 !/power/s2efioff.c

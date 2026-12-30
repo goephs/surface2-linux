@@ -43,7 +43,7 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 | Touch | Physical taps and swipes, interrupts after the helper unloaded | Shorter timing, battery operation, suspend and other units |
 | Bluetooth | BlueZ enabled but no controller registered on build 44. Marvell UART support was disabled in this build. | Internal Bluetooth remains unverified. |
 | Wi-Fi | Matching rc4 modules, internet access and SSH | Occasional firmware command warnings |
-| Audio | Both speaker test tones heard | Microphone untested |
+| Audio | Both speaker tones heard. [Stereo microphone](docs/microphone.md) captured speech after a cold boot at +15 dB. | Brief clipping at capture startup. Listening quality untested. |
 | Power | AC, capacity and temperature readings | [UEFI shutdown](docs/power-display.md#uefi-power-off) followed by three normal starts on one tablet |
 | USB | [Experimental rc4 build](docs/usb.md) ran a wired mouse and SanDisk Ultra together through an unpowered hub | Direct mouse and SAMDATA USB 2.0 launcher worked. SanDisk required a hub for Linux detection. USB root remains unverified. |
 
