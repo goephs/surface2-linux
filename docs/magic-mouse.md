@@ -3,18 +3,20 @@
 
 On one Bookworm ARMhf tablet, a second rechargeable Magic Mouse 2 tracked smoothly with generic HID. With the dedicated Linux driver, pointer movement and one-finger vertical scrolling were smooth. A two-finger swipe changed desktops or windows on this desktop. Gesture mappings depend on the session. The first mouse still tracked poorly with either driver, even with Wi-Fi off.
 
-## Cold boot result
+## Cold boot results
 
-With the paired, trusted mouse switched on, the earlier boot took about 86 seconds to expose input, including a manual wake attempt. With the helper, input was ready about **71 seconds earlier**. Times start at Linux boot, excluding firmware and boot menu time.
+The primary SURFACE2 USB launched Debian 12.14 from internal storage into the graphical desktop with experimental rc4 build 44. Bluetooth powered up automatically, the trusted mouse reconnected and Wi-Fi connected automatically by 15.84 seconds. All 422 launcher files matched the tested USB configuration.
 
-| Event | Seconds |
-| --- | ---: |
-| Driver service finished | 9.18 |
-| Reconnection helper started | 9.37 |
-| BlueZ connection requested | 13.82 |
-| Driver bound and input event available | 15.02 |
+With the mouse switched on, the helper detected a usable input device **13.72 seconds after Linux started**. The earlier boot without the helper took about 86 seconds and included a manual wake attempt. These times exclude firmware and boot menu time.
 
-This was one cold boot per setup. The helper checks the matching mouse, driver and event device. It makes at most one connection request after the adapter powers up and BlueZ reports the mouse paired and trusted. Normal Bluetooth reconnection remains available.
+| Event after Linux startup | Test USB | Primary SURFACE2 USB |
+| --- | ---: | ---: |
+| Driver service finished | 9.18 s | 8.49 s |
+| Reconnection helper started | 9.37 s | 8.70 s |
+| BlueZ connection requested | 13.82 s | 12.69 s |
+| Driver bound and input event available | 15.02 s | **13.72 s** |
+
+These are individual cold boots on one tablet. The 1.30-second difference between the two helper runs does not establish a speed advantage for either drive. The helper checks the matching mouse, driver and event device. It makes at most one connection request after the adapter powers up and BlueZ reports the mouse paired and trusted. Normal Bluetooth reconnection remains available.
 
 ## Requirements
 
