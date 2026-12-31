@@ -7,6 +7,7 @@
 - [Open Surface Wiki hardware roadmap](https://open-rt.gitbook.io/open-surface-wiki/introduction/roadmap) gives the community hardware support context. The results here describe a specific tablet.
 - [Open Surface RT kernel guide](https://open-rt.gitbook.io/open-surfacert/surface-rt/linux/kernel) introduces the community kernel work. Use the correct board target.
 - [Open-Surface-RT/grate-linux at the tested revision](https://github.com/Open-Surface-RT/grate-linux/tree/21d89a4d51a7a7ff4000502d31417ae323c2c61c) is the source reference for the panel, GPIO, Palmas, I²C and HID drivers. The checkout's DTS differs from the actual host-mode tree in this experiment.
+- [Linux hid-magicmouse.c](https://github.com/Open-Surface-RT/grate-linux/blob/21d89a4d51a7a7ff4000502d31417ae323c2c61c/drivers/hid/hid-magicmouse.c) credits Michael Poole and Chase Douglas (GPL-2.0-or-later). The [build script](mouse/build) uses this file and hid-ids.h from a local kernel tree.
 - [Linux hid-multitouch source for that revision](https://github.com/Open-Surface-RT/grate-linux/blob/21d89a4d51a7a7ff4000502d31417ae323c2c61c/drivers/hid/hid-multitouch.c) supplies the multitouch driver. Obtain it from upstream with its license intact.
 - The starting desktop was the Open Surface RT community Raspbian Bookworm ARMhf desktop image dated 2023-10-10. No OS or firmware image is included.
 

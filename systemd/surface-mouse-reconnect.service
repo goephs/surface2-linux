@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Optional early Magic Mouse connection
+After=bluetooth.service s2bt.service surface-magicmouse.service
+ConditionKernelVersion=5.17.0-rc4-next-20220217-g21d89a4d51a7
+ConditionKernelCommandLine=s2bt=trial
+ConditionPathExists=/opt/s2bt/enabled
+ConditionPathExists=/sys/module/hid_magicmouse
+ConditionPathExists=/etc/default/surface-mouse-reconnect
+
+[Service]
+EnvironmentFile=/etc/default/surface-mouse-reconnect
+Type=simple
+ExecStart=/bin/bash /usr/local/lib/surface-mouse-reconnect/early
+TimeoutStopSec=3
+RuntimeMaxSec=45
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Surface 2 Magic Mouse scrolling and middle click (rc4 build 44)
+ConditionKernelVersion=5.17.0-rc4-next-20220217-g21d89a4d51a7
+ConditionKernelCommandLine=s2bt=trial
+ConditionPathExists=/opt/s2bt/enabled
+After=local-fs.target systemd-udev-trigger.service
+Before=s2bt.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/lib/surface-magicmouse/control start
+ExecStop=/usr/local/lib/surface-magicmouse/control stop
+TimeoutStartSec=20
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

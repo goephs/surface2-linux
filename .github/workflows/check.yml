@@ -11,5 +11,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/check.py
+      - run: bash -n mouse/build && bash -n mouse/control && bash -n mouse/early
       - run: bash -n touch/init && bash -n tools/trees.sh
       - run: sh -n desktop/45surface-render && sh -n audio/control

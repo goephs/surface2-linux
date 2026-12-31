@@ -13,6 +13,10 @@
 !/LICENSES/CC-BY-4.0.txt
 !/desktop/45surface-render
 !/desktop/surface-display-reset
+!/mouse/
+!/mouse/control
+!/mouse/build
+!/mouse/early
 !/audio/
 !/audio/Makefile
 !/audio/control

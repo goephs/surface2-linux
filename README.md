@@ -41,7 +41,8 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 | --- | --- | --- |
 | Desktop | LXDE on X11, 1920 × 1080, software rendering | [Automatic display reset](docs/power-display.md#automatic-display-reset) recovered the panel in testing. More cold boots needed. |
 | Touch | Physical taps and swipes, interrupts after the helper unloaded | Shorter timing, battery operation, suspend and other units |
-| [Bluetooth](docs/bluetooth.md) | Internal controller powered on automatically after a cold boot. Dell mouse moved and clicked smoothly. | Apple Magic Mouse 2 tracked poorly, especially vertically. Bluetooth audio untested. |
+| [Bluetooth](docs/bluetooth.md) | Internal controller powered on automatically after a cold boot. Dell mouse moved and clicked smoothly. | Bluetooth audio untested. |
+| [Magic Mouse 2](docs/magic-mouse.md) | Second unit tracked and scrolled smoothly. Input ready 15.02 seconds into a cold boot with early reconnection. | First mouse tracked poorly with either driver. |
 | [Wi-Fi](docs/bluetooth.md#wi-fi-scan-timing) | Connected automatically with Bluetooth on rc4 build 44. | Brief packet loss during background scans. |
 | Audio | Both speakers tested. [Microphone gain and mute](docs/microphone.md) and speaker volume checked after cold boots. | Brief clipping at capture startup. Listening quality untested. |
 | Power | AC, capacity and temperature readings | [UEFI shutdown](docs/power-display.md#uefi-power-off) followed by three normal starts on one tablet |

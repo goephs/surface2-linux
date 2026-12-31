@@ -1,0 +1,18 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
+set -eu
+src=$(realpath "${1:?supply the matching kernel source tree}")
+build=$(realpath "${2:-$src}")
+test -s "$build/Module.symvers" || { echo "Need matching kernel Module.symvers" >&2; exit 1; }
+out=$(mktemp -d)
+echo "Building in $out"
+cd "$out"
+cp "$src/drivers/hid/"{hid-magicmouse.c,hid-ids.h} .
+sha256sum -c - <<'HASHES'
+18d3426e147f9a59cc22040976f0aecb592fea16b845b367a456846275b59a33  hid-magicmouse.c
+50c9e30dfa779baa59b99fdfaf87c7cbb3128d205f37ef0f5132e350df016f51  hid-ids.h
+HASHES
+echo 'obj-m := hid-magicmouse.o' > Makefile
+make -C "$build" M="$out" modules
+sha256sum hid-magicmouse.ko > SHA256SUMS
+echo "Module and SHA256SUMS in $out"

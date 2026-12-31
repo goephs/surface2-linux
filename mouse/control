@@ -1,0 +1,21 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
+set -eu
+cd /usr/local/lib/surface-magicmouse
+case "$1" in
+ start)
+  test "$(uname -r)" = 5.17.0-rc4-next-20220217-g21d89a4d51a7
+  grep -Fq '#44 SMP PREEMPT' /proc/version
+  sha256sum -c SHA256SUMS
+  test ! -d /sys/module/hid_magicmouse
+  /sbin/insmod ./hid-magicmouse.ko emulate_scroll_wheel=1 emulate_3button=1
+  ;;
+ stop)
+  if [ -d /sys/module/hid_magicmouse ]; then /sbin/rmmod hid_magicmouse; fi
+  for f in /sys/bus/hid/devices/0005:004C:0269.*; do
+   [ -d "$f" ] || continue
+   if [ ! -L "$f/driver" ]; then basename "$f" > /sys/bus/hid/drivers/hid-generic/bind; fi
+  done
+  ;;
+ *) exit 2 ;;
+esac

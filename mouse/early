@@ -1,0 +1,30 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
+m=${MAGIC_MOUSE_ADDRESS:-}
+[[ "$m" =~ ^([[:xdigit:]]{2}:){5}[[:xdigit:]]{2}$ ]] || exit 2
+m=${m^^}
+stamp(){ cut -d' ' -f1 /proc/uptime; }
+ready(){
+ for f in /sys/bus/hid/devices/0005:004C:0269.*; do
+  if grep -qis "$m" "$f/uevent" && [ "$(basename "$(readlink "$f/driver")")" = magicmouse ] && compgen -G "$f/input/input*/event*" >/dev/null; then return 0; fi
+ done
+ return 1
+}
+dev=/org/bluez/hci0/dev_${m//:/_}
+prop(){ busctl --timeout=2s get-property org.bluez "$1" "org.bluez.$2" "$3" 2>/dev/null | grep -qx 'b true'; }
+for i in {1..20}; do
+ if ready; then echo "already ready $(stamp)"; exit 0; fi
+ if prop /org/bluez/hci0 Adapter1 Powered && prop "$dev" Device1 Paired && prop "$dev" Device1 Trusted; then
+  if ! prop "$dev" Device1 Connected; then
+   echo "request $(stamp)"
+   busctl --timeout=10s call org.bluez "$dev" org.bluez.Device1 Connect || :
+  fi
+  for j in {1..20}; do
+   if ready; then echo "input ready $(stamp)"; exit 0; fi
+   sleep 0.2
+  done
+  echo 'Leaving normal reconnection active'
+  exit 0
+ fi
+ sleep 1
+done
