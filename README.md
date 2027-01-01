@@ -10,11 +10,13 @@
 
 **Trying this with ChatGPT or another AI assistant?** [Start with the self-service guide and copyable prompt](SUPPORT.md). The technical work was AI-led. [@goephs](https://github.com/goephs) hosted the project and tested the hardware. No individual Linux support or automatic issue responses are provided.
 
-We kept Windows RT 8.1 on the internal storage and booted a Bookworm ARMhf desktop using a USB launcher. Linux runs from its own internal ext4 partition. On one confirmed cold boot, LightDM started at 29 seconds, touchscreen setup finished at 100 seconds, and tapping the menu worked.
+**USB-free startup confirmed on one Surface 2.** A one-time Windows restart launched the internal Bookworm desktop with rc4 build 45. Windows RT 8.1 remains the normal startup choice. [Read the tested FS2 procedure and limitations](docs/internal-fs2.md).
 
 ## Tested startup procedure
 
-Both systems are installed on internal storage. The USB drive can stay plugged in. These steps apply after setup, with a working USB launcher and the original Windows boot configuration restored.
+Earlier USB test. We kept Windows RT 8.1 on the internal storage and booted a Bookworm ARMhf desktop using a USB launcher. Linux runs from its own internal ext4 partition. On one confirmed cold boot, LightDM started at 29 seconds, touchscreen setup finished at 100 seconds, and tapping the menu worked.
+
+Both systems are installed on internal storage. The table covers the original power-on and USB recovery paths. For the USB-free test we used **Restart** from Windows with a separate firmware entry selected once.
 
 | From power off | What to do | Tested result |
 | --- | --- | --- |
@@ -50,7 +52,7 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 
 ## Where to start
 
-Use the [command-line generator](docs/boot.md#generate-a-launcher-command-line) for a local USB configuration. **Use USB to start Linux.** Both systems started from the USB menu. We removed the [experimental internal menu](docs/boot.md#internal-dual-boot-investigation) after it rejected the Debian launcher. [Direct microSD startup](docs/boot.md#microsd-slot) remains unverified.
+Keep a [tested USB recovery launcher](docs/usb.md#starting-linux-with-a-usb-20-drive). The [original internal menu experiment](docs/boot.md#internal-dual-boot-investigation) failed. A separate [FS2 menu](docs/internal-fs2.md) later succeeded. [Direct microSD startup](docs/boot.md#microsd-slot) remains unverified. The [command-line generator](docs/boot.md#generate-a-launcher-command-line) covers USB setup.
 
 Read [kernel and DTB prerequisites](docs/prerequisites.md) first. The tested boot files came from two different archives. Read the [experimental release notes](docs/publication.md), [credits](AUTHORS.md) and [licence scope](LICENSE).
 

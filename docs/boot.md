@@ -67,9 +67,9 @@ Neither profile supplies the kernel, device tree, firmware or Windows boot files
 
 ## Internal dual boot investigation
 
-**Final configuration.** We restored the original Windows boot store and matching logs, removed the experimental launcher files from the internal EFI partition and verified the Microsoft boot manager files against the original backup. The internal Linux root partition was preserved. With the USB still inserted, we confirmed normal Windows startup and then a separate [Linux startup through the USB menu](../README.md#tested-startup-procedure). The following describes the earlier experiment.
+**Earlier Windows restoration.** We restored the original Windows boot store and matching logs, removed the experimental launcher files from the internal EFI partition and verified the Microsoft boot manager files against the original backup. The internal Linux root partition was preserved. With the USB still inserted, we confirmed normal Windows startup and then a separate [Linux startup through the USB menu](../README.md#tested-startup-procedure). The following describes the earlier experiment.
 
-**Keep a tested USB launcher.** On this Surface 2, Linux runs from internal eMMC but still requires USB for startup. The Windows default is preserved. These results apply to one tablet with 32-bit EFI.
+**Later result.** The [separate FS2 menu](internal-fs2.md) successfully started build 45 without USB. Keep a tested USB launcher for recovery. The table below describes the earlier tests with the original internal manager.
 
 | Boot path | Windows RT 8.1 | Debian Bookworm |
 | --- | --- | --- |
