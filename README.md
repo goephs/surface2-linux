@@ -14,6 +14,8 @@
 
 ## Tested startup procedure
 
+**From Windows RT 8.1 with the local shortcut installed**, right-click [Restart into Debian](docs/internal-fs2.md#restart-into-debian-from-the-windows-desktop), choose **Run as administrator**, confirm with **Y** and leave the five-second menu untouched. Pressing a volume button cancels the countdown.
+
 Earlier USB test. We kept Windows RT 8.1 on the internal storage and booted a Bookworm ARMhf desktop using a USB launcher. Linux runs from its own internal ext4 partition. On one confirmed cold boot, LightDM started at 29 seconds, touchscreen setup finished at 100 seconds, and tapping the menu worked.
 
 Both systems are installed on internal storage. The table covers the original power-on and USB recovery paths. For the USB-free test we used **Restart** from Windows with a separate firmware entry selected once.

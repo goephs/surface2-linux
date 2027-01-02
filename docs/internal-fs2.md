@@ -4,7 +4,7 @@
 
 On one Surface 2 (Tegra 4), Windows RT 8.1 **Restart** opened a second Microsoft boot menu. After five seconds it selected **Debian Linux Bookworm** automatically. Raspbian GNU/Linux 12 reached the graphical desktop on the experimental ARMv7 kernel 5.17.0-rc4 build 45. No USB device was attached.
 
-**Windows is still first in firmware.** The second menu defaults to Debian whenever that menu is launched. Only the firmware request to visit it was one-time. Arrow keys and Tab did not work in the internal menu. We have verified one restart, not repeated cold boots or a permanent interactive selector.
+**Windows is still first in firmware.** The second menu defaults to Debian whenever that menu is launched. Only the firmware request to visit it was one-time. We repeated the USB-free restart using a Windows desktop shortcut. Normal power-on still starts Windows. We have not established a permanent interactive selector.
 
 ## What needs to be in place
 
@@ -24,6 +24,24 @@ Before changing startup, back up the EFI files, both boot configuration database
 2. On FS2 the separate launcher was at `\EFI\Boot\bootarm.efi`. Its menu was at `\EFI\Microsoft\Boot\BCD` with the matching Fonts directory. The Debian entry referred to `\test.efi` on the boot volume. The existing FS2 root contained `boot.efi` (the build 45 kernel), `cmdline.txt`, `initrd` and `s2-usb-pad1.dtb`. The command line matched our working build 45 card apart from the marker `s2test.fs2=45`. We kept the tablet-specific root identifier. The direct GRUB recovery USB uses a different boot.efi on the stick and depends on the kernel on FS2.
 3. We created a separate firmware entry by copying the Windows manager entry and changing only the new entry's description, device and path. We checked that it pointed to the transfer partition and its launcher, with the original Windows manager still first. The first one-time test displayed both choices and timed out to Windows after ten seconds.
 4. Because the keyboard could not select Debian, we backed up the FS2 BCD and set **only that store** to default to Debian after five seconds. We verified the original Windows entry and both menu entries before requesting the FS2 firmware entry once.
+
+## Restart into Debian from the Windows desktop
+
+The following steps worked on Windows RT 8.1 with the separate FS2 entry and a locally configured shortcut. The shortcut and its helper contain device-specific references and are not distributed here. Without a shortcut, use the [manual procedure below](#repeat-the-restart-on-an-already-configured-tablet).
+
+1. Save your work. Disconnect USB storage. On the Windows desktop, right-click **Restart into Debian** and choose **Run as administrator**. Approve the Windows prompt if shown.
+2. At the helper's confirmation prompt, type **Y** and press Enter. Pressing Enter without Y cancels before the one-time request. Let the helper initiate the restart.
+3. When the second menu appears, **leave it untouched for five seconds**. Debian Linux Bookworm should start automatically. See [verification](#verify-the-result) below.
+
+We confirmed build 45, the FS2 marker, the internal Linux root, an active display manager and no USB devices beyond the root hubs. The shortcut had its administrator flag set. We verified the explicit right-click route. Ordinary double-click elevation remains unconfirmed.
+
+### How the local shortcut works
+
+The link requests administrator privileges and launches a helper stored in an administrator-protected directory. The helper checks the tablet, partition, launch files, menu defaults and firmware order. It refuses to replace a pending boot request. After confirmation it rechecks the settings, sets the firmware boot sequence for one restart, verifies the selection and requests a restart without forcing applications closed. If Windows blocks a restart, check for a pending selection before trying again. Use your own identifiers from the procedure below.
+
+### If the countdown stops
+
+On this tablet, pressing a volume button moved the highlight and cancelled the countdown. Power, the Windows bezel button and touch did not confirm a selection. The keyboard cover worked at the USB menu but did not navigate the internal menu. A wired USB keyboard connected even after the menu appeared let us press Enter on the highlighted entry. We found no supported setting to restart the timer after navigation.
 
 ## Repeat the restart on an already configured tablet
 
