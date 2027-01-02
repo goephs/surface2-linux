@@ -14,7 +14,7 @@
 
 ## Tested startup procedure
 
-**From Windows RT 8.1 with the local shortcut installed**, right-click [Restart into Debian](docs/internal-fs2.md#restart-into-debian-from-the-windows-desktop), choose **Run as administrator**, confirm with **Y** and leave the five-second menu untouched. Pressing a volume button cancels the countdown.
+**From Windows RT 8.1 with the local shortcut installed**, double-tap [Restart into Debian](docs/internal-fs2.md#restart-into-debian-from-the-windows-desktop), approve the Windows administrator prompt, then type **Y** and press Enter. Leave the five-second menu untouched. Pressing a volume button cancels the countdown.
 
 Earlier USB test. We kept Windows RT 8.1 on the internal storage and booted a Bookworm ARMhf desktop using a USB launcher. Linux runs from its own internal ext4 partition. On one confirmed cold boot, LightDM started at 29 seconds, touchscreen setup finished at 100 seconds, and tapping the menu worked.
 
@@ -47,7 +47,7 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 | Touch | Physical taps and swipes, interrupts after the helper unloaded | Shorter timing, battery operation, suspend and other units |
 | [Bluetooth](docs/bluetooth.md) | Internal controller powered on automatically after a cold boot. Dell mouse moved and clicked smoothly. | Bluetooth audio untested. |
 | [Magic Mouse 2](docs/magic-mouse.md) | Second unit tracked and scrolled smoothly. Automatic reconnection made input available 13.72 seconds into the primary USB cold boot. | First mouse tracked poorly with either driver. |
-| [Wi-Fi](docs/bluetooth.md#wi-fi-scan-timing) | Connected automatically with Bluetooth on rc4 build 44. | Brief packet loss during background scans. |
+| [Wi-Fi](docs/bluetooth.md#wi-fi-scan-timing) | Connected automatically with Bluetooth on builds 44 and [45](docs/bluetooth.md#build-45-internal-restart). | Brief packet loss during background scans. |
 | Audio | Both speakers tested. [Microphone gain and mute](docs/microphone.md) and speaker volume checked after cold boots. | Brief clipping at capture startup. Listening quality untested. |
 | Power | AC, capacity and temperature readings | [UEFI shutdown](docs/power-display.md#uefi-power-off) followed by three normal starts on one tablet |
 | USB | [Experimental rc4 build](docs/usb.md) ran a wired mouse and SanDisk Ultra together through an unpowered hub | Direct mouse and SAMDATA USB 2.0 launcher worked. SanDisk required a hub for Linux detection. USB root remains unverified. |

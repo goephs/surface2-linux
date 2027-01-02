@@ -29,11 +29,11 @@ Before changing startup, back up the EFI files, both boot configuration database
 
 The following steps worked on Windows RT 8.1 with the separate FS2 entry and a locally configured shortcut. The shortcut and its helper contain device-specific references and are not distributed here. Without a shortcut, use the [manual procedure below](#repeat-the-restart-on-an-already-configured-tablet).
 
-1. Save your work. Disconnect USB storage. On the Windows desktop, right-click **Restart into Debian** and choose **Run as administrator**. Approve the Windows prompt if shown.
+1. Save your work. Disconnect USB storage. On the Windows desktop, double-tap **Restart into Debian**. Windows requested administrator approval automatically on our Surface 2. Approve the prompt. If that route fails, right-click the shortcut and choose **Run as administrator**. We also tested that route successfully.
 2. At the helper's confirmation prompt, type **Y** and press Enter. Pressing Enter without Y cancels before the one-time request. Let the helper initiate the restart.
 3. When the second menu appears, **leave it untouched for five seconds**. Debian Linux Bookworm should start automatically. See [verification](#verify-the-result) below.
 
-We confirmed build 45, the FS2 marker, the internal Linux root, an active display manager and no USB devices beyond the root hubs. The shortcut had its administrator flag set. We verified the explicit right-click route. Ordinary double-click elevation remains unconfirmed.
+We confirmed build 45, the FS2 marker, the internal Linux root, an active display manager and no USB devices beyond the root hubs. We checked the installed shortcut and confirmed that its **Run as administrator** flag was set. On the double-tap test, [Bluetooth and Wi-Fi initialized automatically](bluetooth.md#build-45-internal-restart) with the radio configuration already enabled.
 
 ### How the local shortcut works
 

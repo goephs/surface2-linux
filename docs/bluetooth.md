@@ -22,6 +22,20 @@ The first timed trial successfully restored stock Wi-Fi. In the persistent versi
 
 After a cold boot, check `bluetoothctl show`, `nmcli device status` and the kernel firmware version. Stop discovery before mouse tests. Confirm input from the mouse and compare router replies while idle and moving.
 
+## Build 45 internal restart
+
+We re-enabled the combined radio configuration before the test and left automatic Wi-Fi recovery in place. From Windows RT 8.1 we [double-tapped Restart into Debian](internal-fs2.md#restart-into-debian-from-the-windows-desktop), approved the administrator prompt, confirmed with **Y** and let the five-second internal menu count down. Bookworm started without USB on rc4 build 45.
+
+| Time since Linux started | Observation |
+| --- | --- |
+| 8.65 seconds | The recovery monitor started before NetworkManager was ready and waited for Wi-Fi. |
+| 10.82 seconds | The Marvell driver reported firmware **14.62.17.p215** after loading 434,264 bytes. |
+| 19.14 seconds | The monitor confirmed Wi-Fi association and an IPv4 default route. |
+
+The Bluetooth controller reported powered and pairable. The Bluetooth service, combined radio helper and recovery monitor were active. We saw no repeat of the earlier packet or command timeout errors during the startup check. This run tested initialization only. It did not test a paired peripheral or sustained use.
+
+On earlier sessions with builds 44 and 45, a receive error was followed by a wireless command timeout. On build 45 the recovery mechanism disabled combined mode for subsequent boots. If Wi-Fi works but Bluetooth is absent, check the recovery state and firmware version before changing any drivers. The cause of the earlier errors remains unresolved.
+
 ## Wi-Fi scan timing
 
 We tested on 5 GHz near the configured background scan threshold of −70 dBm. Some scans began about 34 seconds apart and lasted about 3.9 seconds. During one scan all seven missed router replies fell inside the scan interval. A manually requested Wi-Fi scan reproduced the burst of seven losses in 36 probes. We sent two probes per second.
