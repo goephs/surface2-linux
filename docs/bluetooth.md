@@ -48,3 +48,11 @@ We tested on 5 GHz near the configured background scan threshold of −70 dBm. S
 | Wi-Fi power saving off | 7 of 90 |
 
 The access point stayed the same during the Dell comparison. Loss also occurred without mouse input. Scanning explains some interruptions, but the measurements do not establish how much Bluetooth contributes. We restored ordinary Wi-Fi power saving. Firmware deep sleep and changes to roaming policy remain untested. Compare scan timestamps from `iw event -t` with `ping -D -O` to the local gateway before changing network settings.
+
+## Four-hour check on build 45
+
+On internal FS2, before the [taskbar update](upgrades.md#build-45-taskbar-update-on-internal-fs2), we sampled the radios roughly every 30 seconds for four hours. All 476 samples showed Wi-Fi carrier and a default IPv4 route, Bluetooth powered, and the Bluetooth, firmware and recovery services active.
+
+The journal showed no recurrence of the Marvell invalid-packet, SDIO aggregation, command timeout or Bluetooth frame reassembly errors we monitored. Automatic Wi-Fi recovery did not trigger.
+
+Wi-Fi receive and transmit error counters stayed at zero. The receive-drop counter rose from 65 to 2,313. That counter alone cannot identify the cause or measure end-to-end packet loss. Sampling can miss brief interruptions. This run did not continuously ping the router or exercise a Bluetooth peripheral.

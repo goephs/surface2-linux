@@ -134,6 +134,19 @@ After the terminal update, an unrestricted full-upgrade simulation proposed 38 u
 
 All 37 protected versions still matched. Package checks passed, the running rc4 kernel and USB boot files were unchanged, Wi-Fi remained connected and Bluetooth stayed powered. Speaker volume remained at 51% and the microphone stayed muted. These checks were made in the running session. Application use and a post-update cold boot are separate tests.
 
+## Build 45 taskbar update on internal FS2
+
+After the [four-hour radio check](bluetooth.md#four-hour-check-on-build-45), we used **Show Updates** on the Bookworm taskbar. With the 37 package rules and LXPanel dialog workaround in place, we reviewed the two offered packages and clicked **Install Updates** once. PackageKit reported success after 18.5 seconds.
+
+| ARM package | Previous version | Installed version |
+| --- | --- | --- |
+| `libsrt1.5-gnutls` | `1.5.1-1+deb12u2` | `1.5.1-1+deb12u3` |
+| `wpasupplicant` | `2:2.10-12+deb12u3` | `2:2.10-12+deb12u5` |
+
+To check a similar update, look for the completed transaction in `journalctl -b -u packagekit`, check installed versions with `dpkg -l libsrt1.5-gnutls wpasupplicant` and run `dpkg --audit`. Review the offered packages again on each run.
+
+The audit was clean. Wi-Fi received all three replies from the local gateway. Bluetooth was powered and pairable, and the Wi-Fi recovery service remained active. These checks covered the running session only. Reboot and Bluetooth peripheral use were outside this update test.
+
 ## Undo the mount
 
 When no package operation is running, use `sudo systemctl disable --now boot-firmware.mount`. The package files remain in the source directory. Future firmware or initramfs updates may fail again while the mount is disabled.
