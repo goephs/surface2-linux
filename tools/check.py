@@ -15,7 +15,7 @@ def git(*args):
 
 expected = set("""
 .gitattributes .gitignore .github/workflows/check.yml README.md SOURCES.md REVIEW.md SUPPORT.md
-AUTHORS.md LICENSE LICENSES/GPL-2.0-only.txt LICENSES/CC-BY-4.0.txt desktop/45surface-render docs/boot.md docs/display.md
+AUTHORS.md LICENSE LICENSES/GPL-2.0-only.txt LICENSES/CC-BY-4.0.txt desktop/45surface-render docs/boot.md docs/internal-fs2.md docs/display.md
 desktop/surface-display-reset power/Makefile power/s2efioff.c docs/power-display.md
 systemd/surface-display-reset.service systemd/surface-uefi-poweroff.service
 mouse/build mouse/control mouse/early docs/magic-mouse.md systemd/surface-magicmouse.service systemd/surface-mouse-reconnect.service
