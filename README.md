@@ -50,7 +50,7 @@ Can a fully updated Surface 2 boot Linux from USB while keeping Windows RT 8.1 a
 | [Wi-Fi](docs/bluetooth.md#wi-fi-scan-timing) | Connected automatically with Bluetooth on builds 44 and [45](docs/bluetooth.md#build-45-internal-restart). | Brief packet loss during background scans. |
 | Audio | Both speakers tested. [Microphone gain and mute](docs/microphone.md) and speaker volume checked after cold boots. | Brief clipping at capture startup. Listening quality untested. |
 | Power | AC, capacity and temperature readings | [UEFI shutdown](docs/power-display.md#uefi-power-off) followed by three normal starts on one tablet |
-| USB | [Experimental rc4 build](docs/usb.md) ran a wired mouse and SanDisk Ultra together through an unpowered hub | Direct mouse and SAMDATA USB 2.0 launcher worked. SanDisk required a hub for Linux detection. USB root remains unverified. |
+| USB | [Experimental rc4 build](docs/usb.md) ran a wired mouse and SanDisk Ultra (USB 3) together through an unpowered hub | Direct mouse and SAMDATA USB 2.0 launcher worked. SanDisk required a hub for Linux detection. USB root remains unverified. |
 
 ## Where to start
 
